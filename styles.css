@@ -1,0 +1,170 @@
+:root {
+    --bg: #fbe3e8;
+    --text: #f2ff;
+    --muted: #7d3cff;
+    --surface: #0f1621;
+    --line: rgba(255, 255, 255, .08);
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    --accent: #6a5cff;
+    --accent-2: #00d4ff;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, color-mix(in oklab, var(--accent) 60%, white 10%) 0, transparent 55%), radial-gradient(1000px 500px at 90% 0%, color-mix(in oklab, var(--accent-2) 55%, white 10%) 0, transparent 55%), var(--bg);
+    color: var(--text);
+    font: 400 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.container {
+    width: min(1200px, 100% - 32px);
+    margin-inline: auto;
+}
+
+.site-header {
+    text-align: center;
+    padding: 28px 16px 8px;
+}
+
+.title {
+    margin: 0;
+    font-size: clamp(28px, 3.6vw, 40px);
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 20fr));
+    gap: clamp(16px, 2.4vw, 28px);
+    padding: clamp(16px, 2.5vw, 32px);
+}
+
+.card {
+    background: linear-gradient(280deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--accent-2) 20%, transparent) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .35), 0 0 24px color-mix(in oklab, var(--accent-2) 25%, transparent);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:focus {
+    outline: none;
+}
+
+.card:focus-visible {
+    box-shadow: 0 0 0 3px color mix(in oklab, var(--accent) 40%, white 35%), 0 16px 40px rgba(0, 0, 0, .35);
+    transform: translateY(-3px);
+}
+
+.thumb {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: calc(var(--radius) - 4px);
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    cursor: zoom-in;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.3s ease;
+}
+
+.card:hover .thumb {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.name {
+    margin: 10px 4px 2px;
+    font-size: 18px;
+    letter-spacing: .2px;
+}
+
+.desc {
+    margin: 0 4px 10px;
+    color: var(--muted);
+}
+
+.meta {
+    display: flex;
+    align-items: top;
+    justify-content: space-between;
+    gap: 110px;
+    margin: 4px;
+}
+
+.price {
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn {
+    --btn-pad: .7rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: var(--btn-pad);
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 35%, transparent) 0%, transparent 100%), linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .04));
+}
+
+.btn:focus-visible {
+    outline: 3px solid color mix(in oklab, var(--accent-2) 45%, white 35%)
+}
+
+.site--footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px 16px 36px;
+}
