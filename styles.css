@@ -8,6 +8,10 @@
     --shadow: 0 8px 24px rgba(0, 0, 0, .25);
     --accent: #6a5cff;
     --accent-2: #00d4ff;
+    --white-txt-color: rgb(208, 208, 208);
+    --black-txt-color: rgb(69, 69, 69);
+    --bg-light: linear-gradient(to bottom, pink, black);
+    --bg-dark: linear-gradient(to bottom, rgb(66, 51, 53), rgb(0, 0, 0));
 }
 
 * {
@@ -50,6 +54,19 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(400px, 20fr));
     gap: clamp(16px, 2.4vw, 28px);
     padding: clamp(16px, 2.5vw, 32px);
+}
+
+.switch button {
+    background-color: white;
+    border: none;
+    padding: 5px 5px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.5s;
+}
+
+.switch button:active {
+    transform: scale(1.2);
 }
 
 .card {
@@ -167,4 +184,32 @@ body {
     text-align: center;
     color: var(--muted);
     padding: 20px 16px 36px;
+}
+
+
+/* dark mode rules (applied when script toggles `body.dark`) */
+
+body.dark {
+    background: var(--bg-dark);
+    color: var(--white-txt-color);
+}
+
+body.dark .site-header .title,
+body.dark .site-header .subtitle {
+    color: var(--white-txt-color);
+}
+
+body.dark .card {
+    background: linear-gradient(280deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-color: rgba(255, 255, 255, 0.04);
+}
+
+body.dark .btn {
+    color: var(--white-txt-color);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+body.dark .price {
+    /* keep the gradient readable in dark mode */
+    filter: brightness(1.05);
 }
